@@ -1,0 +1,34 @@
+512:sbin/devc-pty
+513:/proc/boot/devc-pty
+514:sbin/devc-serscif
+515:/proc/boot/devc-serscif
+877:proc/boot/devc-serscif
+891:proc/boot/devc-serusb_dcd
+920:proc/boot/devc-pty
+1233:bin/devc-pty
+20421:devc-pty
+118948:   devc-serscif -e -F -b115200 -x -t 14 scif0
+118949:NAME=devc-serscif
+128304:devc-serusb_dcd.sym
+128341:    devc-serusb_dcd -e -v -F -s -d iface_list=0
+128342:NAME=devc-serusb_dcd
+158872:devc-pty (nto) or Dev.pty (QNX4).
+161855:devc-pty
+161860:devc-pty: Unable to create device (%s)
+161927:devc-pty.sym
+161937:NAME=devc-pty
+186547:devc-
+272065:devc-
+309872:devc-pty
+309877:devc-pty: Unable to create device (%s)
+309944:devc-pty.sym
+309954:NAME=devc-pty
+330973:--		driver"devc-serusb_dcd -e -v -F -s -d iface_list=0,path=/dev/usb/io-usb-otg"
+331014:	driver"devc-serusb -d vid=$(vendor_id),did=$(product_id),busno=$(busno),devno=$(devno)";
+331668:devc-serscif
+331676:devc-serscif
+331683:devc-serscif
+331846:devc-pty
+331847:devc-pty
+332075:--		driver"devc-serusb_dcd -e -v -F -s -d iface_list=0,unit=1"
+332112:	driver"devc-serusb -d vid=$(vendor_id),did=$(product_id),busno=$(busno),devno=$(devno)";

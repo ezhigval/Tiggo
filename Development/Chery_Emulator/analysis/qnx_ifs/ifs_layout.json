@@ -1,0 +1,58 @@
+{
+  "qnx_version": 1,
+  "machine_type": 183,
+  "endianness": "little",
+  "entry_point": 1074796544,
+  "segments": [
+    {
+      "file_offset": 4000,
+      "size": 4096,
+      "vaddr": 1073741824,
+      "type": "header",
+      "name": "ifs_header"
+    },
+    {
+      "file_offset": 1054720,
+      "size": 12056,
+      "vaddr": 1074796544,
+      "type": "code",
+      "name": "hypervisor_entry"
+    },
+    {
+      "file_offset": 303104,
+      "size": 225,
+      "vaddr": 1075845120,
+      "type": "code",
+      "name": "elf_1"
+    },
+    {
+      "file_offset": 1159168,
+      "size": 606700,
+      "vaddr": 1076893696,
+      "type": "code",
+      "name": "elf_2"
+    },
+    {
+      "file_offset": 1822720,
+      "size": 230578,
+      "vaddr": 1077942272,
+      "type": "code",
+      "name": "elf_3"
+    },
+    {
+      "file_offset": 2064384,
+      "size": 98912,
+      "vaddr": 1078990848,
+      "type": "code",
+      "name": "elf_4"
+    },
+    {
+      "file_offset": 2170880,
+      "size": 15554,
+      "vaddr": 1080039424,
+      "type": "code",
+      "name": "elf_5"
+    }
+  ],
+  "note": "Minimal layout extracted without dumpifs. May need refinement with actual dumpifs output."
+}

@@ -135,13 +135,33 @@ class QnxVmManager:
         # We intentionally do not pass a DTB here; the hypervisor image
         # was validated with the stock "virt" machine and its built‑in DT.
 
-        # Use the extracted hypervisor IFS as the kernel payload. The QNX
-        # image itself contains the startup code and embedded system image.
+        # Use the extracted hypervisor IFS as *firmware* (BIOS) payload.
+        # На реальном устройстве загрузчик читает hypervisor-IFS с qnx_boot
+        # (FAT) и передаёт управление в его entrypoint. Для более «стокового»
+        # поведения в QEMU используем режим прошивки (-bios), чтобы старт
+        # происходил с адреса 0, а сам IFS решал, куда прыгать дальше.
         if self._hypervisor_ifs is not None:
-            args += ["-kernel", str(self._hypervisor_ifs)]
+            args += ["-bios", str(self._hypervisor_ifs)]
 
-        # Attach QNX system image as read‑only disk if present.
-        if cfg.qnx_system_img is not None and cfg.qnx_system_img.exists():
+        # Attach unified hypervisor disk (vda_full_g6sh.img) if присутствует.
+        # Он моделирует реальный vda (QNX + Android разделы) без изменения
+        # исходных образов: qnx_boot_*, qnx_system_*, gan_boot_*, boot_*, system_*, vendor_*, product_*, misc.
+        vda_full = (
+            self.repo_root
+            / "Development"
+            / "Chery_Emulator"
+            / "payload"
+            / "vda_full_g6sh.img"
+        )
+        if vda_full.exists():
+            args += [
+                "-drive",
+                f"if=none,file={vda_full},format=raw,read-only=on,id=vda_full",
+                "-device",
+                "virtio-blk-pci,drive=vda_full",
+            ]
+        elif cfg.qnx_system_img is not None and cfg.qnx_system_img.exists():
+            # Fallback: старый режим с одиночным qnx_system.img.
             args += [
                 "-drive",
                 f"if=none,file={cfg.qnx_system_img},format=raw,read-only=on,id=qnxsys",

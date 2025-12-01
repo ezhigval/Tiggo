@@ -236,14 +236,13 @@ class EmulatorManager:
         ]
 
         # Для g6sh создаем отдельный chardev для UART на 0x1c090000
-        # НЕ используем -serial, чтобы избежать конфликтов с serial_hd(0)
+        # Пробуем использовать стандартный serial для отладки
         if machine == "g6sh":
             args += [
             "-chardev",
                 f"file,id=g6sh_uart,path={console_log},append=on",
-                # Явно отключаем автоматическое создание serial0
             "-serial",
-                "none",
+                "chardev:g6sh_uart",  # Подключаем serial к нашему chardev
             ]
         else:
             args += [
@@ -266,32 +265,55 @@ class EmulatorManager:
         else:
             self._kernel_addr = None
 
-        # DTB может вызывать проблемы, если не соответствует kernel
-        # Для g6sh машины используем предоставленный DTB
+        # DTB: для g6sh передаем наш g6sh-emu.dtb, чтобы ядро использовало
+        # предсказуемое дерево устройств (UART, диски и т.п.) вместо вшитого.
+        # Для virt машины DTB генерируется автоматически, не указываем явно.
         if cfg.qemu_dtb is not None and cfg.qemu_dtb.exists():
             if machine == "g6sh":
                 args += ["-dtb", str(cfg.qemu_dtb)]
-            # Для virt машины DTB генерируется автоматически, не указываем явно
 
-        # Kernel cmdline: use ttyAMA0 as console and enable earlycon on the
-        # PL011 at 0x1c090000, matching uart@1c090000 in g6sh-emu.dtb.
-        # Добавляем параметры для раннего вывода и предотвращения зависания
+        # Kernel cmdline: для g6sh используем ttyAMA0 и PL011 по адресу 0x1c090000,
+        # как в g6sh-emu.dtb (узел /vdevs/uart@1c090000 и alias serial0).
+        # Добавляем ранний вывод (earlycon/earlyprintk) и отладочные флаги.
         if machine == "g6sh":
-            # Для g6sh машины используем адреса реального железа
+            # Для g6sh используем cmdline, максимально близкий к реальному
+            # из T18FL3 устройства (см. ИСПРАВЛЕНИЕ_CMDLINE_РЕАЛЬНЫЙ.md),
+            # а earlycon/earlyprintk указываем на PL011 @ 0x1c090000,
+            # как в g6sh-emu.dtb (uart@1c090000).
+            # Наш eMMC образ размечен так, что:
+            #   vda25 = system_b (root), vda26 = vendor_b, vda27 = product_b,
+            #   vda28-30 = *_a (A/B layout).
             cmdline = (
             "console=ttyAMA0,115200 "
-            "earlycon=pl011,0x1c090000,115200 "
             "androidboot.selinux=permissive "
             "androidboot.hardware=g6sh "
-            "root=/dev/vda rootfstype=ext4 rw "
             "init=/init "
-            "loglevel=8 "
+            "loop.max_part=7 "
+            "androidboot.revision=1.1 "
+            "androidboot.board_id=0x0779611 "
+            "init_time=1577808000 "
+            "androidboot.serialno=00002260 "
+            "skip_initramfs "
+            "androidboot.slot_suffix_bootloader=_b "
+            "androidboot.slot_suffix_qnx=_b "
+            "androidboot.slot_suffix=_b "
+            "androidboot.veritymode=eio "
+            "rootwait "
+                "root=/dev/vda25 "  # реальный root: system_b на vda25
+            "rootfstype=ext4 "
+                "ro "
+            "lpj=33333 "
+            "cma=64M "
+            "clk_ignore_unused "
+                "loglevel=8 "
             "printk.time=1 "
             "printk.always_kmsg_dump=1 "
             "ignore_loglevel "
-            "earlyprintk=pl011,0x1c090000,115200 "
+                "earlycon=pl011,0x1c090000,115200 "
+                "earlyprintk=pl011,0x1c090000,115200 "
             "keep_bootcon "
             "no_console_suspend=1"
+                # quiet явно не добавляем; loglevel=8 + ignore_loglevel перебивают его
         )
         else:
             # Для virt машины используем стандартные адреса
@@ -311,11 +333,31 @@ class EmulatorManager:
 
         args += ["-append", cmdline]
 
-        if system is not None:
+        # Для g6sh переходим на единый eMMC образ с GPT и A/B разметкой:
+        #   - /dev/vda25 = system_b (оригинальный system.img)
+        #   - /dev/vda26 = vendor_b
+        #   - /dev/vda27 = product_b
+        #   - /dev/vda28-30 = *_a (копии тех же образов для A/B)
+        # Образы system/vendor/product больше не вешаем как отдельные диски,
+        # чтобы не вмешиваться в реальную логику fs_mgr / fstab (ожидание by-name).
+        if machine == "g6sh":
+            emmc_img = cfg.android_system_img.parent / "emmc_g6sh.img"
+            if not emmc_img.exists():
+                raise RuntimeError(f"eMMC image not found: {emmc_img}")
+
             args += [
                 "-drive",
-                f"if=none,file={system},format=raw,id=system",
+                f"if=none,file={emmc_img},format=raw,id=emmc",
                 "-device",
+                "virtio-blk-pci,drive=emmc",
+            ]
+        else:
+            # Для остальных машин по‑прежнему используем отдельные диски.
+            if system is not None:
+                args += [
+                    "-drive",
+                    f"if=none,file={system},format=raw,id=system",
+                    "-device",
                 "virtio-blk-pci,drive=system",
             ]
 
@@ -378,10 +420,13 @@ class EmulatorManager:
             # QEMU debug режим для диагностики: guest_errors, unimp, mmu, int, exec
             # Это поможет увидеть ошибки инициализации устройств и нереализованные функции
             "-d",
-            "guest_errors,unimp,mmu,int,exec",
+            "guest_errors,unimp,mmu,int,exec,cpu",  # Добавляем cpu для отслеживания выполнения
             # Логируем debug вывод в отдельный файл
             "-D",
             str(logs_dir / "qemu_debug.log"),
+            # NOTE: trace по PL011 временно отключен, т.к. синтаксис -trace
+            # меняется между версиями QEMU и ломает запуск. Для низкоуровневой
+            # отладки UART используем отдельный прямой запуск.
         ]
 
         return args

@@ -1,0 +1,37 @@
+Model:  (file)
+Disk /work/Development/Chery_Emulator/payload/vda_full_g6sh.img: 51200MiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+
+Number  Start     End       Size      File system  Name          Flags
+ 1      1.00MiB   129MiB    128MiB                 qnx_boot_a
+ 2      129MiB    257MiB    128MiB                 qnx_boot_b
+ 3      257MiB    2817MiB   2560MiB                qnx_system_a
+ 4      2817MiB   5377MiB   2560MiB                qnx_system_b
+ 5      5377MiB   5378MiB   1.00MiB                qnx_appcfg
+ 6      5378MiB   5382MiB   4.00MiB                qnx_appdata
+ 7      5382MiB   5446MiB   64.0MiB                qnx_firmware
+ 8      5446MiB   6502MiB   1056MiB                qnx_userdata
+ 9      6502MiB   6518MiB   16.0MiB                dummy9
+10      6518MiB   6534MiB   16.0MiB                dummy10
+11      6534MiB   6550MiB   16.0MiB                dummy11
+12      6550MiB   6566MiB   16.0MiB                dummy12
+13      6566MiB   6582MiB   16.0MiB                dummy13
+14      6582MiB   6598MiB   16.0MiB                dummy14
+15      6598MiB   6614MiB   16.0MiB                dummy15
+16      6614MiB   6630MiB   16.0MiB                dummy16
+17      6630MiB   6646MiB   16.0MiB                dummy17
+18      6646MiB   6662MiB   16.0MiB                dummy18
+19      8000MiB   8032MiB   32.0MiB                boot_a
+20      8032MiB   8064MiB   32.0MiB                boot_b
+21      8064MiB   8128MiB   64.0MiB                gan_boot_a
+22      8128MiB   8192MiB   64.0MiB                gan_boot_b
+23      8192MiB   8224MiB   32.0MiB                misc
+24      9000MiB   12000MiB  3000MiB                system_a
+25      12000MiB  15000MiB  3000MiB                system_b
+26      15000MiB  15800MiB  800MiB                 vendor_a
+27      15800MiB  16600MiB  800MiB                 vendor_b
+28      16600MiB  28600MiB  12000MiB               product_a
+29      28600MiB  40600MiB  12000MiB               product_b
+

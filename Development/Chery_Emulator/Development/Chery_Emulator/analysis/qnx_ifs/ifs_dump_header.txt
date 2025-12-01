@@ -1,0 +1,9 @@
+dumpifs not found in container PATH.
+
+To install QNX SDK:
+  1. Download QNX SDP (Software Development Platform) from QNX website
+  2. Extract it to a directory (e.g., /opt/qnx710)
+  3. Mount it into container:
+     docker run -dit --name qnx-ifs-env -v "$PWD":/workspace -v /opt/qnx710:/opt/qnx710:ro -w /workspace ubuntu:22.04 bash
+  4. Run this script with: QNX_SDK_MOUNT=/opt/qnx710 ./analyze_ifs_docker.sh
+     OR set QNX_SDK_PATH=/opt/qnx710 if SDK is already inside container

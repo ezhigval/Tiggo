@@ -1,0 +1,2 @@
+/mnt/qnx_boot:
+hypervisor-ifs-rcar_h3-graphics.bin

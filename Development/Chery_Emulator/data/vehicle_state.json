@@ -1,8 +1,8 @@
 {
-  "ignition_state": "ENGINE_RUNNING",
+  "ignition_state": "ACC_ON",
   "alarm_armed": false,
   "doors": {
-    "driver": true,
+    "driver": false,
     "passenger": false,
     "rear_left": false,
     "rear_right": false,

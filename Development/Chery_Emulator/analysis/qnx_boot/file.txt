@@ -1,0 +1,1 @@
+payload/qnx_boot.img: DOS/MBR boot sector, code offset 0xfe+2, OEM-ID "MSWIN4.1", sectors/cluster 8, root entries 512, Media descriptor 0xf8, sectors/FAT 64, sectors/track 0, sectors 131072 (volumes > 32 MB), serial number 0x6895789d, unlabeled, FAT (16 bit)

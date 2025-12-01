@@ -1,0 +1,16 @@
+mdir: invalid option -- 'H'
+Mtools version 4.0.32, dated July 10th, 2021
+Usage: mdir: [-V] [-w] [-a] [-b] [-s] [-f] msdosdirectory
+       mdir: [-V] [-w] [-a] [-b] [-s] [-f] msdosfile [msdosfiles...]
+mdir: invalid option -- 'H'
+Mtools version 4.0.32, dated July 10th, 2021
+Usage: mdir: [-V] [-w] [-a] [-b] [-s] [-f] msdosdirectory
+       mdir: [-V] [-w] [-a] [-b] [-s] [-f] msdosfile [msdosfiles...]
+mdir: invalid option -- 'H'
+Mtools version 4.0.32, dated July 10th, 2021
+Usage: mdir: [-V] [-w] [-a] [-b] [-s] [-f] msdosdirectory
+       mdir: [-V] [-w] [-a] [-b] [-s] [-f] msdosfile [msdosfiles...]
+mdir: invalid option -- 'H'
+Mtools version 4.0.32, dated July 10th, 2021
+Usage: mdir: [-V] [-w] [-a] [-b] [-s] [-f] msdosdirectory
+       mdir: [-V] [-w] [-a] [-b] [-s] [-f] msdosfile [msdosfiles...]

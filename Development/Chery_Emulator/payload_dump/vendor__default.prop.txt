@@ -1,0 +1,9 @@
+#
+# ADDITIONAL VENDOR DEFAULT PROPERTIES
+#
+ro.vndk.version=28
+ro.zygote=zygote64_32
+ro.logd.size.stats=64K
+log.tag.stats_log=I
+ro.oem_unlock_supported=1
+ro.frp.pst=/dev/block/platform/vdevs/1c0d0000.virtio_blk/by-name/pst
