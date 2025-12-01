@@ -85,10 +85,13 @@ Development/emulator/boot_rebuild/ramdisk_*
 Development/Chery_Emulator/logs/
 Development/Chery_Emulator/payload/
 Development/Chery_Emulator/qemu_g6sh/
-Development/Chery_Emulator/qemu_scif_fork/
 # Исключение: исходники IFS-лоадера должны быть в git
 !Development/Chery_Emulator/qemu_scif_fork/qemu-src/hw/arm/qnx_ifs_loader.c
 !Development/Chery_Emulator/qemu_scif_fork/qemu-src/hw/arm/qnx_ifs_loader.h
+!Development/Chery_Emulator/qemu_scif_fork/qemu-src/hw/arm/meson.build
+# Исключаем весь qemu_scif_fork, кроме исходников IFS-лоадера
+Development/Chery_Emulator/qemu_scif_fork/
+!Development/Chery_Emulator/qemu_scif_fork/qemu-src/hw/arm/qnx_ifs_loader.*
 !Development/Chery_Emulator/qemu_scif_fork/qemu-src/hw/arm/meson.build
 
 # APK библиотека - бинарники не коммитим
