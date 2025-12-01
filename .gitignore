@@ -82,7 +82,10 @@ HU_LOGS/
 Development/emulator/logs/
 Development/emulator/boot_rebuild/kernel_*
 Development/emulator/boot_rebuild/ramdisk_*
-# Development/Chery_Emulator/logs/ - теперь в git (пустые файлы)
+# Development/Chery_Emulator/logs/ - логи теперь в git (пустые файлы)
+# Разрешаем .log файлы
+!Development/Chery_Emulator/logs/*.log
+Development/Chery_Emulator/logs/
 Development/Chery_Emulator/payload/
 # Development/Chery_Emulator/qemu_g6sh/ - IFS бинарник теперь в git
 # Исключаем только большие файлы, но не IFS
