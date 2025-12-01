@@ -82,9 +82,12 @@ HU_LOGS/
 Development/emulator/logs/
 Development/emulator/boot_rebuild/kernel_*
 Development/emulator/boot_rebuild/ramdisk_*
-Development/Chery_Emulator/logs/
+# Development/Chery_Emulator/logs/ - теперь в git (пустые файлы)
 Development/Chery_Emulator/payload/
-Development/Chery_Emulator/qemu_g6sh/
+# Development/Chery_Emulator/qemu_g6sh/ - IFS бинарник теперь в git
+# Исключаем только большие файлы, но не IFS
+Development/Chery_Emulator/qemu_g6sh/*
+!Development/Chery_Emulator/qemu_g6sh/hypervisor-ifs-rcar_h3-graphics.bin
 # Исключение: исходники IFS-лоадера должны быть в git (ПЕРЕД исключением каталога!)
 !Development/Chery_Emulator/qemu_scif_fork/qemu-src/hw/arm/qnx_ifs_loader.c
 !Development/Chery_Emulator/qemu_scif_fork/qemu-src/hw/arm/qnx_ifs_loader.h
