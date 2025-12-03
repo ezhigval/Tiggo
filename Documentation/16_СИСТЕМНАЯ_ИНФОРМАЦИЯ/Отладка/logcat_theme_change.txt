@@ -7520,7 +7520,7 @@
 11-16 14:25:43.246 I/BTSer-BaseHFPMgr( 2569): HFPReceiver: action=android.bluetooth.headsetclient.profile.action.AG_EVENT
 11-16 14:25:43.247 I/BTSer-SetMgr( 2569): isProfileConnected: false
 11-16 14:25:43.247 I/BTSer_IFlyPhoneAdapter( 2569): bindVrSuccess: isHFPConnected = true, isPBAPConnected = false
-11-16 14:25:43.249 I/FLC_JNI_BSM( 2644): FLC_BTS_HF_IND_CMD_COMPLETE, state=0, type=21, cmeError=0 CMD=AT+NREC=0
+11-16 14:25:43.249 I/FLC_JNI_BSM( 2644): FLC_BTS_HF_IND_CMD_COMPLETE, state=0, type=21, cmeError=0 CMD=AT+NREC=0
 11-16 14:25:43.250 I/BTSer-BaseHFPMgr( 2569): ACTION_AG_EVENT: address:XX:XX:XX:XX:FD:C3, networkState:1, signal:-2147483648, networkRoaming:-2147483648, batteryLevel:-2147483648,voiceRecognition=-2147483648, operator: bt_invalid_value, subscriberInfo:, manufacturer:bt_invalid_value
 11-16 14:25:43.250 I/BTSer_PhoneNotifyVrManager( 2569): [notifyConnectStatus] connectInfo : {"detail":"{\"semantic\":{\"action\":\"\",\"position\":\"ALL\",\"type\":\"HFP\",\"value\":\"connected\"},\"user\":\"ALL\"}","pkgName":"com.desaysv.service.bluetooth.cerence.manager","resultCode":4}
 11-16 14:25:43.251 I/ResponseManager( 2613): appQueryOrNotify: list size = 4
@@ -7567,7 +7567,7 @@
 11-16 14:25:43.272 I/BTSer-BasePFMgr( 2569): ProfileReceiver: action=android.bluetooth.headsetclient.profile.action.AG_EVENT,getChildProfile=16
 11-16 14:25:43.273 I/BTSer-BaseHFPMgr( 2569): HFPReceiver: action=android.bluetooth.headsetclient.profile.action.AG_EVENT
 11-16 14:25:43.273 I/FlcHfpClientCallback( 2644): onModelNameInfo: address = [-12, 57, -90, -127, -3, -61] name = iPhone16,1
-11-16 14:25:43.274 I/FLC_JNI_BSM( 2644): FLC_BTS_HF_IND_CMD_COMPLETE, state=0, type=21, cmeError=0 CMD=AT+CGMM?
+11-16 14:25:43.274 I/FLC_JNI_BSM( 2644): FLC_BTS_HF_IND_CMD_COMPLETE, state=0, type=21, cmeError=0 CMD=AT+CGMM?
 11-16 14:25:43.275 I/BTSer-BasePFMgr( 2569): ProfileReceiver: action=android.bluetooth.headsetclient.profile.action.AG_EVENT,getChildProfile=16
 11-16 14:25:43.275 I/BTSer-BaseHFPMgr( 2569): HFPReceiver: action=android.bluetooth.headsetclient.profile.action.AG_EVENT
 11-16 14:25:43.277 I/BTSer-BasePFMgr( 2569): ProfileReceiver: action=android.bluetooth.headsetclient.profile.action.AG_EVENT,getChildProfile=16
@@ -7641,7 +7641,7 @@
 11-16 14:25:43.316 I/BTSer-SetMgr( 2569): isProfileConnected: false
 11-16 14:25:43.316 I/BTSer_IFlyPhoneAdapter( 2569): bindVrSuccess: isHFPConnected = true, isPBAPConnected = false
 11-16 14:25:43.316 I/BTSDK-PBAPMgr( 2540): onConnectionStateChanged: profile=17,address=F4:39:A6:81:FD:C3,state=1
-11-16 14:25:43.316 I/FLC_JNI_BSM( 2644): FLC_BTS_HF_IND_CMD_COMPLETE, state=0, type=21, cmeError=0 CMD=AT+CGMI?
+11-16 14:25:43.316 I/FLC_JNI_BSM( 2644): FLC_BTS_HF_IND_CMD_COMPLETE, state=0, type=21, cmeError=0 CMD=AT+CGMI?
 11-16 14:25:43.317 I/BTSer-BasePBAPMgr( 2569): updateDownload: curState=1,prevState=0
 11-16 14:25:43.318 I/BTSDK-HFPMgr( 2540): onAGEventChanged: address=F4:39:A6:81:FD:C3,networkState=-2147483648,signal=-2147483648,networkRoaming=-2147483648,batteryLevel=5,operator=bt_invalid_value,manufacturer=bt_invalid_value
 11-16 14:25:43.319 E/AndroidRuntime( 2540): FATAL EXCEPTION: pool-7-thread-4
